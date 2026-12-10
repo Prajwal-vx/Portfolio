@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Prajwal is a student developer in Nepal building practical web apps, Python services, and AI tools.">
-    <meta name="theme-color" content="#222222">
+    <meta name="theme-color" content="#0B0B0B">
     <title>Prajwal — Student Developer in Nepal</title>
 
     <!-- Google Fonts: Open Sans & Space Grotesk -->
@@ -29,25 +29,33 @@
             </a>
 
             <ul class="nav-links" id="navLinks">
-                <li><a class="nav-link active" href="#home" aria-current="location">Home</a></li>
-                <li><a class="nav-link" href="#about">About</a></li>
-                <li><a class="nav-link" href="#skills">Toolkit</a></li>
-                <li><a class="nav-link" href="#process">Process</a></li>
-                <li><a class="nav-link" href="#projects">Work</a></li>
-                <li><a class="nav-link" href="#contact">Contact</a></li>
+                <li><a class="nav-link active" href="#home" aria-current="location"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
+                <li><a class="nav-link" href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span></a></li>
+                <li><a class="nav-link" href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Toolkit</span></a></li>
+                <li><a class="nav-link" href="#process"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3M20 17H5l3 3"/><path d="M19 7a7 7 0 0 1 1 10M5 17a7 7 0 0 1-1-10"/></svg><span>Process</span></a></li>
+                <li><a class="nav-link" href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Work</span></a></li>
+                <li><a class="nav-link" href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a></li>
             </ul>
 
             <div class="nav-actions">
-                <a class="icon-button" href="https://github.com/Prajwal-vx" target="_blank" rel="noopener noreferrer" aria-label="Visit Prajwal on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
                     <span aria-hidden="true">◐</span><span class="theme-label">Light</span>
                 </button>
-                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
-                    <span></span><span></span><span></span>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false" title="Open menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
             </div>
         </nav>
     </header>
+
+    <nav class="mobile-nav" aria-label="Quick navigation">
+        <a class="mobile-nav-link active" href="#home" aria-current="location"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+        <a class="mobile-nav-link" href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span></a>
+        <a class="mobile-nav-link" href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Toolkit</span></a>
+        <a class="mobile-nav-link" href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Work</span></a>
+        <a class="mobile-nav-link" href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+    </nav>
 
     <!-- ========== MAIN CONTENT ========== -->
     <main id="main-content">
@@ -56,16 +64,15 @@
         <section class="hero section" id="home" aria-labelledby="heroTitle">
             <div class="container hero-grid">
                 <div class="hero-copy reveal">
-                    <p class="eyebrow"><span aria-hidden="true"></span>Hello, I'm</p>
-                    <h1 id="heroTitle">Pra<span>jwal</span></h1>
+                    <p class="eyebrow"><span aria-hidden="true"></span>Student developer · Nepal</p>
+                    <h1 id="heroTitle">Hi, I'm <span>Prajwal</span></h1>
                     <p class="role-line">Student developer <span aria-hidden="true">·</span> Nepal</p>
                     <p class="hero-description">
-                        Student developer in Nepal, building practical software for everyday routines —
-                        from a salon in Birtamode to multilingual WhatsApp support.
+                        Student developer building practical software for everyday routines — from a salon in Birtamode to multilingual WhatsApp support.
                     </p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#projects">Explore work <span aria-hidden="true">↗</span></a>
-                        <a class="btn btn-ghost" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-primary" href="#projects">View my projects <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-ghost" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="social-row">
                         <a href="https://github.com/Prajwal-vx" target="_blank" rel="noopener noreferrer">GitHub</a>

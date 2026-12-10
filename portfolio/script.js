@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.getElementById('navLinks');
     const menuButton = document.getElementById('menuToggle');
     const navLinks = nav ? [...nav.querySelectorAll('.nav-link')] : [];
+    const mobileNavLinks = [...document.querySelectorAll('.mobile-nav-link')];
     const progress = document.getElementById('progress');
 
     // Restore the existing persisted theme control.
@@ -14,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const setTheme = (dark) => {
         root.classList.toggle('dark', dark);
-        if (themeMeta) themeMeta.content = dark ? '#222222' : '#FFFFFF';
+        if (themeMeta) themeMeta.content = dark ? '#0B0B0B' : '#F5F5F5';
         themeButton?.setAttribute('aria-pressed', String(dark));
         themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
         if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
@@ -40,9 +41,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.toggle('menu-open', open);
         menuButton?.setAttribute('aria-expanded', String(open));
         menuButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuButton?.setAttribute('title', open ? 'Close menu' : 'Open menu');
+        const menuIcon = menuButton?.querySelector('svg');
+        if (menuIcon) menuIcon.innerHTML = open
+            ? '<path d="m6 6 12 12M18 6 6 18"/>'
+            : '<path d="M4 6h16M4 12h16M4 18h16"/>';
     };
     menuButton?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
     navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+    mobileNavLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('click', (event) => {
         if (nav?.classList.contains('open') && !nav.contains(event.target) && !menuButton?.contains(event.target)) setMenu(false);
     });
@@ -52,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             menuButton?.focus();
         }
     });
-    window.matchMedia('(min-width: 721px)').addEventListener?.('change', event => {
+    window.matchMedia('(min-width: 981px)').addEventListener?.('change', event => {
         if (event.matches) setMenu(false);
     });
 
@@ -64,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (const section of sections) {
             if (section.getBoundingClientRect().top <= window.innerHeight * 0.36) current = section.id;
         }
-        navLinks.forEach(link => {
+        [...navLinks, ...mobileNavLinks].forEach(link => {
             const active = link.getAttribute('href') === `#${current}`;
             link.classList.toggle('active', active);
             if (active) link.setAttribute('aria-current', 'location');
@@ -129,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         projectCards.forEach(card => {
             const visible = category === 'all' || card.dataset.category === category;
-            card.classList.toggle('is-hidden', !visible);
+            card.hidden = !visible;
             if (visible) visibleCount += 1;
         });
         const projectEmpty = document.getElementById('projectEmpty');
