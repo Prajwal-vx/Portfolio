@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portrait edit preview</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #08080a; color: #f5f3ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 28px clamp(18px, 4vw, 48px) 8px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.02em; }
+  p { margin: 0; color: #8f8d96; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding: 24px clamp(18px, 4vw, 48px) 48px; align-items: start; }
+  figure { margin: 0; display: grid; gap: 10px; }
+  img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid rgba(245,243,238,.14); background: #16161c; }
+  figcaption { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #ff7a45; font-weight: 600; }
+  .note { grid-column: 1 / -1; padding: 14px 16px; border: 1px solid rgba(255,122,69,.3); border-radius: 12px; background: rgba(255,122,69,.08); color: #cfccc5; font-size: .9rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Portrait edit preview</h1>
+    <p>Left: the original photo. Right: my local edit (white balance, exposure, contrast, sharpening, vignette) cropped to the portfolio's 3:4 frame. AI retouching is unavailable because the image model rejected its credential.</p>
+  </header>
+  <div class="grid">
+    <figure><img src="original-1.png" alt="Original photo 1"><figcaption>Photo 1 — original</figcaption></figure>
+    <figure><img src="photo-1-3x4.jpg" alt="Enhanced photo 1"><figcaption>Photo 1 — edited</figcaption></figure>
+    <figure><img src="original-2.png" alt="Original photo 2"><figcaption>Photo 2 — original</figcaption></figure>
+    <figure><img src="photo-2-3x4.jpg" alt="Enhanced photo 2"><figcaption>Photo 2 — edited</figcaption></figure>
+    <div class="note">Tell me which photo to install, and whether the 3:4 crop is right (face not cut, not too much headroom). If you want background replacement or true AI retouching, the image provider needs a valid credential first.</div>
+  </div>
+</body>
+</html>

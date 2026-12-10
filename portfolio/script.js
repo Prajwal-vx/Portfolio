@@ -9,22 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileNavLinks = [...document.querySelectorAll('.mobile-nav-link')];
     const progress = document.getElementById('progress');
 
-    // Restore the existing persisted theme control.
+    // Theme toggle disabled to match the reference dark palette.
     const themeButton = document.getElementById('themeToggle');
-    const themeLabel = themeButton?.querySelector('.theme-label');
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    const setTheme = (dark) => {
-        root.classList.toggle('dark', dark);
-        if (themeMeta) themeMeta.content = dark ? '#0B0B0B' : '#F5F5F5';
-        themeButton?.setAttribute('aria-pressed', String(dark));
-        themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-        if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
-        try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (_) { }
-    };
-    let savedTheme = 'dark';
-    try { savedTheme = localStorage.getItem('portfolio-theme') || 'dark'; } catch (_) { }
-    setTheme(savedTheme === 'dark');
-    themeButton?.addEventListener('click', () => setTheme(!root.classList.contains('dark')));
+    if (themeMeta) themeMeta.content = '#080808';
+    root.classList.add('dark');
+    document.body?.classList.add('dark');
+    if (themeButton) themeButton.style.display = 'none';
 
     // Show a simple initials fallback if the portrait fails to load.
     const portrait = document.getElementById('portraitImg');
@@ -59,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             menuButton?.focus();
         }
     });
-    window.matchMedia('(min-width: 981px)').addEventListener?.('change', event => {
+    window.matchMedia('(min-width: 961px)').addEventListener?.('change', event => {
         if (event.matches) setMenu(false);
     });
 
@@ -91,6 +82,38 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', queueScrollState, { passive: true });
     window.addEventListener('resize', queueScrollState, { passive: true });
     updateScrollState();
+
+    // A soft accent glow follows the pointer across the hero (smoothly eased).
+    const hero = document.querySelector('.hero');
+    if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let targetX = 74;
+        let targetY = 26;
+        let currentX = 74;
+        let currentY = 26;
+        let rafId = null;
+        const tick = () => {
+            currentX += (targetX - currentX) * 0.08;
+            currentY += (targetY - currentY) * 0.08;
+            hero.style.setProperty('--mx', `${currentX}%`);
+            hero.style.setProperty('--my', `${currentY}%`);
+            if (Math.abs(targetX - currentX) > 0.15 || Math.abs(targetY - currentY) > 0.15) {
+                rafId = window.requestAnimationFrame(tick);
+            } else {
+                rafId = null;
+            }
+        };
+        hero.addEventListener('pointermove', event => {
+            const rect = hero.getBoundingClientRect();
+            targetX = ((event.clientX - rect.left) / rect.width) * 100;
+            targetY = ((event.clientY - rect.top) / rect.height) * 100;
+            if (!rafId) rafId = window.requestAnimationFrame(tick);
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => {
+            targetX = 74;
+            targetY = 26;
+            if (!rafId) rafId = window.requestAnimationFrame(tick);
+        }, { passive: true });
+    }
 
     // Reveal content as it enters view; content remains visible without the API.
     const revealItems = document.querySelectorAll('.reveal');
@@ -163,19 +186,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
     contactForm?.addEventListener('submit', event => {
         event.preventDefault();
-        const invalidField = formFields.find(({ input }) => !input?.value.trim() || !input.validity.valid);
-        if (invalidField) {
-            const { input, error, emptyMessage } = invalidField;
+        let firstInvalid = null;
+        let invalidCount = 0;
+        formFields.forEach(field => {
+            const { input, error, emptyMessage } = field;
+            if (!input) return;
+            const value = input.value.trim();
+            if (value && input.validity.valid) {
+                clearFieldError(field);
+                return;
+            }
+            invalidCount += 1;
+            if (!firstInvalid) firstInvalid = input;
             input.setAttribute('aria-invalid', 'true');
             if (error) {
-                error.textContent = input.value.trim() ? 'Enter a valid email address.' : emptyMessage;
+                error.textContent = value ? 'Enter a valid email address.' : emptyMessage;
                 error.hidden = false;
             }
-            input.focus();
+        });
+        if (firstInvalid) {
             if (formStatus) {
                 formStatus.dataset.state = 'error';
-                formStatus.textContent = 'Check the highlighted field and try again.';
+                formStatus.textContent = invalidCount === 1
+                    ? 'Check the highlighted field and try again.'
+                    : 'Check the highlighted fields and try again.';
             }
+            firstInvalid.focus();
             return;
         }
         const name = formFields[0].input.value.trim();
