@@ -1,14 +1,379 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prajwal is a student developer in Nepal building practical web apps, Python services, and AI tools.">
+    <meta name="author" content="Prajwal">
+    <meta name="theme-color" content="#080808">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prajwal — Student Developer in Nepal">
+    <meta property="og:description" content="Practical web apps, Python services, and AI tools built in Nepal.">
+    <meta property="og:site_name" content="Prajwal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Prajwal — Student Developer in Nepal">
+    <meta name="twitter:description" content="Practical web apps, Python services, and AI tools built in Nepal.">
+    <meta property="og:url" content="https://portfolio-1ogg.vercel.app/">
     <meta name="google-site-verification" content="emcsiyMJnx3sqU0YuApj0VfA1TRe7wnphNNtmjOvg8s" />
-    <meta http-equiv="refresh" content="0; url=portfolio/">
-    <link rel="canonical" href="https://portfolio-1ogg.vercel.app/portfolio/">
-    <title>Opening Prajwal’s portfolio…</title>
-  </head>
-  <body>
-    <p>Opening the portfolio. If you are not redirected, <a href="portfolio/">continue here</a>.</p>
-  </body>
+    <title>Prajwal — Student Developer in Nepal</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23FF7A45'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%2308080A'%3EP%3C/text%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Prajwal",
+            "jobTitle": "Student Developer",
+            "email": "mailto:prajwalu143@gmail.com",
+            "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+            "sameAs": ["https://github.com/Prajwal-vx"]
+        }
+    </script>
+
+    <!-- Google Fonts: Open Sans, Space Grotesk & Instrument Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ========== HEADER / NAV ========== -->
+    <header class="site-header" id="header">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="#home" aria-label="Prajwal — home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>Prajwal</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a class="nav-link active" href="#home" aria-current="location"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a></li>
+                <li><a class="nav-link" href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span></a></li>
+                <li><a class="nav-link" href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Toolkit</span></a></li>
+                <li><a class="nav-link" href="#process"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15l-3-3M20 17H5l3 3"/><path d="M19 7a7 7 0 0 1 1 10M5 17a7 7 0 0 1-1-10"/></svg><span>Process</span></a></li>
+                <li><a class="nav-link" href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Work</span></a></li>
+                <li><a class="nav-link" href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a class="nav-cta" href="#contact"><span class="cta-dot" aria-hidden="true"></span>Let's talk <span aria-hidden="true">→</span></a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false" title="Open menu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <nav class="mobile-nav" aria-label="Quick navigation">
+        <a class="mobile-nav-link active" href="#home" aria-current="location"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+        <a class="mobile-nav-link" href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>About</span></a>
+        <a class="mobile-nav-link" href="#skills"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Toolkit</span></a>
+        <a class="mobile-nav-link" href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Work</span></a>
+        <a class="mobile-nav-link" href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></a>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+        <section class="hero section" id="home" aria-labelledby="heroTitle">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-grid">
+                <div class="hero-copy reveal">
+                    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Student developer · Nepal</p>
+                    <h1 id="heroTitle">Hi, I'm <span class="name">Prajwal</span></h1>
+                    <p class="role-line">I build <span>practical tools</span> for everyday life.</p>
+                    <p class="hero-description">
+                        My work spans web apps, Python services, and AI — from a salon platform in Birtamode to multilingual WhatsApp support.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects">View my projects <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-ghost" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="social-row">
+                        <a href="https://github.com/Prajwal-vx" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="mailto:prajwalu143@gmail.com">Email <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+
+                <div class="portrait-wrap reveal">
+                    <div class="portrait-frame">
+                        <img id="portraitImg" src="assets/images/profile.jpg" alt="Prajwal on a balcony in Nepal" width="960" height="1280" fetchpriority="high">
+                        <span class="portrait-fallback" id="portraitFallback" aria-hidden="true">P</span>
+                        <span class="portrait-caption"><span aria-hidden="true"></span>Birtamode, NP</span>
+                    </div>
+                    <p class="portrait-status"><span aria-hidden="true"></span>Open to collaboration</p>
+                </div>
+            </div>
+
+            <div class="container hero-metrics reveal">
+                <div><strong>17</strong><small>Public GitHub repos</small></div>
+                <div><strong>06</strong><small>Projects selected</small></div>
+                <div><strong>02</strong><small>Vercel projects</small></div>
+                <div><strong>03</strong><small>Build lanes · Python / Web / AI</small></div>
+            </div>
+        </section>
+
+        <!-- TECH MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+                    <span>Next.js</span><i>✳</i><span>React</span><i>✳</i><span>TypeScript</span><i>✳</i><span>Python</span><i>✳</i><span>FastAPI</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Docker</span><i>✳</i><span>OpenAI</span><i>✳</i><span>Tailwind CSS</span><i>✳</i><span>Redis</span><i>✳</i>
+                </div>
+                <div class="marquee-group">
+                    <span>Next.js</span><i>✳</i><span>React</span><i>✳</i><span>TypeScript</span><i>✳</i><span>Python</span><i>✳</i><span>FastAPI</span><i>✳</i><span>PostgreSQL</span><i>✳</i><span>Docker</span><i>✳</i><span>OpenAI</span><i>✳</i><span>Tailwind CSS</span><i>✳</i><span>Redis</span><i>✳</i>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <section class="section surface" id="about">
+            <div class="container split">
+                <div class="section-heading reveal">
+                    <p class="section-number">01 / About</p>
+                    <h2 class="section-title">Useful software, <em>close to home.</em></h2>
+                </div>
+                <div class="about-copy reveal reveal-delay-1">
+                    <p class="large">I turn everyday needs into practical, usable tools.</p>
+                    <p>My projects span local business websites, finance tracking, library workflows, weather, and AI messaging. I learn by building, testing ideas, and improving what breaks.</p>
+                    <div class="about-facts">
+                        <div><b>Based in</b><span>Nepal</span></div>
+                        <div><b>Focus</b><span>Web · Python · AI</span></div>
+                        <div><b>Signature project</b><span>Salon platform for Birtamode</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">02 / Toolkit · Current</span>
+                    <h2 class="section-title">Tools in my <em>projects.</em></h2>
+                </div>
+                <div class="skills-grid">
+                    <article class="skill-card reveal reveal-delay-1">
+                        <div class="skill-top">
+                            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h6"/></svg></span>
+                            <span class="skill-index">01</span>
+                        </div>
+                        <h3>Interfaces</h3>
+                        <p>Next.js, React, TypeScript, Tailwind CSS, HTML, CSS, and JavaScript.</p>
+                    </article>
+                    <article class="skill-card reveal reveal-delay-2">
+                        <div class="skill-top">
+                            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></span>
+                            <span class="skill-index">02</span>
+                        </div>
+                        <h3>APIs &amp; backend</h3>
+                        <p>Python, FastAPI, SQLAlchemy, REST endpoints, and server-side workflows.</p>
+                    </article>
+                    <article class="skill-card reveal reveal-delay-3">
+                        <div class="skill-top">
+                            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                            <span class="skill-index">03</span>
+                        </div>
+                        <h3>Data &amp; jobs</h3>
+                        <p>SQLite, PostgreSQL, Redis, SQL migrations, and asynchronous workers.</p>
+                    </article>
+                    <article class="skill-card reveal reveal-delay-4">
+                        <div class="skill-top">
+                            <span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg></span>
+                            <span class="skill-index">04</span>
+                        </div>
+                        <h3>AI &amp; delivery</h3>
+                        <p>WhatsApp Cloud API, OpenAI/Ollama integrations, Docker, and automated checks.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section class="section surface" id="process">
+            <div class="container split workflow-layout">
+                <div class="section-heading reveal">
+                    <p class="section-number">03 / Process</p>
+                    <h2 class="section-title">Learn. Build. Break. <em>Fix.</em></h2>
+                </div>
+                <div class="workflow reveal">
+                    <button class="workflow-step active" type="button" data-title="Learn" data-copy="Pick a real problem and understand the people and constraints around it." aria-pressed="true"><span>01</span> Learn</button>
+                    <button class="workflow-step" type="button" data-title="Build" data-copy="Make a working version with the smallest set of useful features." aria-pressed="false"><span>02</span> Build</button>
+                    <button class="workflow-step" type="button" data-title="Break &amp; debug" data-copy="Trace bugs back to their cause, fix them, and keep the lesson." aria-pressed="false"><span>03</span> Debug</button>
+                    <button class="workflow-step" type="button" data-title="Share" data-copy="Document the project, publish it, and use feedback to decide what to improve." aria-pressed="false"><span>04</span> Share</button>
+                    <div class="workflow-panel" role="status" aria-live="polite" aria-atomic="true">
+                        <h3 id="workflowTitle">Learn</h3>
+                        <p id="workflowCopy">Pick a real problem and understand the people and constraints around it.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="projects-head reveal">
+                    <div class="section-header projects-heading">
+                        <span class="section-label">04 / Work · 06 Selected builds</span>
+                        <h2 class="section-title">Start with <em>these.</em></h2>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filter projects by type">
+                        <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+                        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+                        <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+                    </div>
+                    <p id="filterStatus" class="sr-only" aria-live="polite"></p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project-card reveal" data-category="web">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1703792686658-24e62d626ed2?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Barber cutting a client's hair in a modern salon" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">Web</span>
+                            <span class="project-index" aria-hidden="true">01</span>
+                        </div>
+                        <div class="project-body">
+                            <p>Local business · Next.js</p>
+                            <h3>Uptown Hair Salon</h3>
+                            <span>Appointment and salon management website built for a real salon in Birtamode, Nepal.</span>
+                            <a href="https://github.com/Prajwal-vx/HairCut" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal reveal-delay-1" data-category="python">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Financial planning notes and calculator on a desk" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">Python</span>
+                            <span class="project-index" aria-hidden="true">02</span>
+                        </div>
+                        <div class="project-body">
+                            <p>Personal finance · FastAPI</p>
+                            <h3>FinSight</h3>
+                            <span>Accounts, transfers, expense categories, and live balances backed by authenticated user data.</span>
+                            <a href="https://github.com/Prajwal-vx/financial_dasboard" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal reveal-delay-2" data-category="ai">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Person using a laptop to communicate online" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">AI</span>
+                            <span class="project-index" aria-hidden="true">03</span>
+                        </div>
+                        <div class="project-body">
+                            <p>AI service · WhatsApp Cloud API</p>
+                            <h3>WhatsApp AI Assistant</h3>
+                            <span>A multilingual reply service with queued conversations, a worker, and configurable AI providers.</span>
+                            <a href="https://github.com/Prajwal-vx/chatbot" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal" data-category="python">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Bookshelves in a quiet library" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">Python</span>
+                            <span class="project-index" aria-hidden="true">04</span>
+                        </div>
+                        <div class="project-body">
+                            <p>Library workflows · FastAPI</p>
+                            <h3>Library Management System</h3>
+                            <span>Catalogue, copy-level availability, loans, reservations, and member accounts with role-based access.</span>
+                            <a href="https://github.com/Prajwal-vx/library-management-system" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal reveal-delay-1" data-category="web">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Mountain landscape beneath a changing sky" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">Web</span>
+                            <span class="project-index" aria-hidden="true">05</span>
+                        </div>
+                        <div class="project-body">
+                            <p>Weather · Vanilla JavaScript</p>
+                            <h3>Skyline Weather</h3>
+                            <span>City search, browser location, temperature conversion, saved places, and a five-day outlook.</span>
+                            <a href="https://github.com/Prajwal-vx/weather" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card reveal reveal-delay-2" data-category="web">
+                        <div class="project-visual">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&amp;fit=crop&amp;w=800&amp;q=76" alt="Gym floor with strength-training equipment" width="800" height="450" loading="lazy" decoding="async">
+                            <span class="project-badge">Web</span>
+                            <span class="project-index" aria-hidden="true">06</span>
+                        </div>
+                        <div class="project-body">
+                            <p>Fitness · Static web</p>
+                            <h3>Ironforge Gym</h3>
+                            <span>A gym website with membership and trial forms, browser-based admin tools, and a security-focused static setup.</span>
+                            <a href="https://github.com/Prajwal-vx/gym" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="empty-state" id="projectEmpty" hidden>No projects match this filter yet.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section surface" id="contact">
+            <div class="container contact-layout">
+                <div class="section-heading reveal">
+                    <p class="section-number">05 / Contact</p>
+                    <h2 class="section-title">Let's work <em>together.</em></h2>
+                    <p>Have a project idea or want to collaborate? Send me a note and your email app will open a ready-to-edit draft.</p>
+                    <a class="email-link" href="mailto:prajwalu143@gmail.com">prajwalu143@gmail.com <span aria-hidden="true">↗</span></a>
+                </div>
+
+                <form class="contact-form reveal reveal-delay-1" id="contactForm" novalidate>
+                    <div class="form-field">
+                        <label for="contactName">Name</label>
+                        <input id="contactName" name="name" autocomplete="name" required placeholder="Your name" aria-describedby="nameError">
+                        <span class="field-error" id="nameError" hidden></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contactEmail">Email</label>
+                        <input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="emailError">
+                        <span class="field-error" id="emailError" hidden></span>
+                    </div>
+
+                    <div class="form-field form-field-wide">
+                        <label for="contactMessage">Project details</label>
+                        <textarea id="contactMessage" name="message" rows="5" required placeholder="Tell me about your project…" aria-describedby="messageError"></textarea>
+                        <span class="field-error" id="messageError" hidden></span>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                    <p class="form-note">This opens your email app with a draft. The page does not send or store your message.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>© <span id="year"></span> Prajwal</span>
+            <span>Learn · Build · Debug · Repeat</span>
+            <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+
 </html>

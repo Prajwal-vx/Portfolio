@@ -1,21 +1,12 @@
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', () => {
-    const root = document.documentElement;
     const header = document.getElementById('header');
     const nav = document.getElementById('navLinks');
     const menuButton = document.getElementById('menuToggle');
     const navLinks = nav ? [...nav.querySelectorAll('.nav-link')] : [];
     const mobileNavLinks = [...document.querySelectorAll('.mobile-nav-link')];
     const progress = document.getElementById('progress');
-
-    // Theme toggle disabled to match the reference dark palette.
-    const themeButton = document.getElementById('themeToggle');
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = '#080808';
-    root.classList.add('dark');
-    document.body?.classList.add('dark');
-    if (themeButton) themeButton.style.display = 'none';
 
     // Show a simple initials fallback if the portrait fails to load.
     const portrait = document.getElementById('portraitImg');
