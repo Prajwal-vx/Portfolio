@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "title": "Python Programming Language",
+    "issuer": "MindLuster",
+    "year": "2026",
+    "file": "assets/certificates/mindluster-python-course.png"
+  },
+  {
+    "title": "WCBT Hackathon 2026",
+    "issuer": "WhiteHouse College of Business & Technology",
+    "year": "2026",
+    "file": "assets/certificates/wcbt-hackathon-2026.png"
+  }
+]

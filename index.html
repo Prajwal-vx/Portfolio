@@ -100,7 +100,7 @@
                     <h1 id="heroTitle">Hi, I'm <span class="name">Prajwal</span></h1>
                     <p class="role-line">I build <span>practical tools</span> for everyday life.</p>
                     <p class="hero-description">
-                        My work spans web apps, Python services, and AI — from a salon platform in Birtamode to multilingual WhatsApp support.
+                        From a salon platform in Birtamode to multilingual messaging tools, I build software around practical, everyday needs.
                     </p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#projects">View my projects <span aria-hidden="true">→</span></a>
@@ -126,7 +126,6 @@
                 <div><strong>16</strong><small>Public GitHub repos</small></div>
                 <div><strong>06</strong><small>Projects selected</small></div>
                 <div><strong>02</strong><small>Vercel projects</small></div>
-                <div><strong>03</strong><small>Build lanes · Python / Web / AI</small></div>
             </div>
         </section>
 
@@ -324,20 +323,48 @@
         <!-- CERTIFICATES SECTION -->
         <section class="section surface" id="certificates" aria-labelledby="certificatesTitle">
             <div class="container">
-                <div class="certificate-heading">
+                <div class="certificate-heading reveal">
                     <div class="section-header">
                         <span class="section-label">05 / Certificates</span>
                         <h2 class="section-title" id="certificatesTitle">Learning, <em>recognized.</em></h2>
                     </div>
                     <p class="certificate-intro">Courses, credentials, and milestones worth sharing.</p>
-                    <a class="btn btn-ghost certificate-upload" href="https://github.com/Prajwal-vx/Portfolio/upload/main/assets/certificates" target="_blank" rel="noopener noreferrer">
-                        Upload a certificate on GitHub <span aria-hidden="true">↗</span>
-                    </a>
-                    <p class="certificate-note">Certificates added here are public. Upload the file to GitHub, add its details to <code>assets/certificates/certificates.json</code>, then commit the changes to publish it.</p>
                 </div>
                 <div class="certificates-grid" id="certificatesGrid" aria-live="polite" aria-busy="true"></div>
-                <p class="certificate-empty" id="certificatesEmpty" hidden>No certificates added yet. Add one using the GitHub upload link above.</p>
+                <p class="certificate-empty" id="certificatesEmpty" hidden>No certificates have been added yet.</p>
                 <p class="certificate-error" id="certificatesError" role="status" hidden>Certificates could not be loaded. Please try again later.</p>
+                <button class="btn btn-ghost certificate-manage-toggle" id="certificateManageToggle" type="button" aria-expanded="false" aria-controls="certificateAdminPanel">
+                    Manage certificates <span aria-hidden="true">↗</span>
+                </button>
+                <div class="certificate-admin-panel" id="certificateAdminPanel" hidden>
+                    <p class="certificate-admin-notice" id="certificateSetupMessage" hidden>
+                        Online uploads are not configured yet. Follow the
+                        <a href="CERTIFICATE_UPLOAD_SETUP.md">Supabase setup guide</a>.
+                    </p>
+                    <form class="certificate-admin-form" id="certificateLoginForm" hidden>
+                        <h3>Owner sign in</h3>
+                        <label for="certificateAdminEmail">Email</label>
+                        <input id="certificateAdminEmail" name="email" type="email" autocomplete="username" required>
+                        <label for="certificateAdminPassword">Password</label>
+                        <input id="certificateAdminPassword" name="password" type="password" autocomplete="current-password" required>
+                        <button class="btn btn-primary" type="submit">Sign in</button>
+                    </form>
+                    <form class="certificate-admin-form" id="certificateUploadForm" hidden>
+                        <h3>Add a public certificate</h3>
+                        <p class="certificate-public-note">Uploaded files are public. Do not upload documents with information you want to keep private.</p>
+                        <label for="certificateTitle">Certificate title</label>
+                        <input id="certificateTitle" name="title" maxlength="120" required>
+                        <label for="certificateIssuer">Issuing organization</label>
+                        <input id="certificateIssuer" name="issuer" maxlength="120" required>
+                        <label for="certificateYear">Year</label>
+                        <input id="certificateYear" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2026">
+                        <label for="certificateFile">Certificate file (PDF or image, max 10 MB)</label>
+                        <input id="certificateFile" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" required>
+                        <button class="btn btn-primary" type="submit">Upload certificate</button>
+                        <button class="btn btn-ghost" id="certificateSignOut" type="button">Sign out</button>
+                    </form>
+                    <p class="certificate-admin-status" id="certificateAdminStatus" role="status" aria-live="polite"></p>
+                </div>
             </div>
         </section>
 
@@ -379,9 +406,19 @@
 
     </main>
 
+    <dialog class="certificate-viewer" id="certificateViewer" aria-labelledby="certificateViewerTitle">
+        <div class="certificate-viewer-panel">
+            <button class="certificate-viewer-close" id="certificateViewerClose" type="button" aria-label="Close certificate preview">×</button>
+            <p class="certificate-viewer-issuer" id="certificateViewerIssuer"></p>
+            <h2 id="certificateViewerTitle"></h2>
+            <div class="certificate-viewer-preview" id="certificateViewerPreview"></div>
+            <a class="certificate-viewer-original" id="certificateViewerOriginal" target="_blank" rel="noopener noreferrer">Open original certificate <span aria-hidden="true">↗</span></a>
+        </div>
+    </dialog>
+
     <!-- ========== FOOTER ========== -->
     <footer class="footer">
-        <div class="footer-inner">
+        <div class="footer-inner reveal">
             <span class="footer-brand"><span class="brand-mark" aria-hidden="true"></span>© <span id="year"></span> Prajwal</span>
             <span>Learn · Build · Debug · Repeat</span>
             <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
@@ -389,6 +426,7 @@
     </footer>
 
     <!-- External JavaScript -->
+    <script src="assets/js/supabase-config.js"></script>
     <script src="assets/js/script.js"></script>
 
 </body>
