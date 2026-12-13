@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.getElementById('navLinks');
     const menuButton = document.getElementById('menuToggle');
     const navLinks = nav ? [...nav.querySelectorAll('.nav-link')] : [];
-    const mobileNavLinks = [...document.querySelectorAll('.mobile-nav-link')];
     const progress = document.getElementById('progress');
 
     // Show a simple initials fallback if the portrait fails to load.
@@ -31,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     menuButton?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
     navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
-    mobileNavLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
     document.addEventListener('click', (event) => {
         if (nav?.classList.contains('open') && !nav.contains(event.target) && !menuButton?.contains(event.target)) setMenu(false);
     });
@@ -53,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (const section of sections) {
             if (section.getBoundingClientRect().top <= window.innerHeight * 0.36) current = section.id;
         }
-        [...navLinks, ...mobileNavLinks].forEach(link => {
+        navLinks.forEach(link => {
             const active = link.getAttribute('href') === `#${current}`;
             link.classList.toggle('active', active);
             if (active) link.setAttribute('aria-current', 'location');
@@ -208,112 +206,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const certificateViewerPreview = document.getElementById('certificateViewerPreview');
     const certificateViewerOriginal = document.getElementById('certificateViewerOriginal');
     const certificateViewerClose = document.getElementById('certificateViewerClose');
-    const certificateAdminPanel = document.getElementById('certificateAdminPanel');
-    const certificateManageToggle = document.getElementById('certificateManageToggle');
-    const certificateSetupMessage = document.getElementById('certificateSetupMessage');
-    const certificateLoginForm = document.getElementById('certificateLoginForm');
-    const certificateUploadForm = document.getElementById('certificateUploadForm');
-    const certificateAdminStatus = document.getElementById('certificateAdminStatus');
     const supabaseConfig = window.PORTFOLIO_SUPABASE_CONFIG || {};
     const supabaseUrl = typeof supabaseConfig.url === 'string' ? supabaseConfig.url.trim().replace(/\/+$/, '') : '';
     const supabaseAnonKey = typeof supabaseConfig.anonKey === 'string' ? supabaseConfig.anonKey.trim() : '';
     const supabaseConfigured = /^https:\/\/[^/]+$/.test(supabaseUrl) && Boolean(supabaseAnonKey);
-    const sessionStorageKey = 'portfolioCertificateSession';
-    const maxCertificateBytes = 10 * 1024 * 1024;
-    const mimeTypes = {
-        pdf: 'application/pdf',
-        png: 'image/png',
-        jpg: 'image/jpeg',
-        jpeg: 'image/jpeg',
-        webp: 'image/webp'
-    };
-    let authSession = null;
-
-    try {
-        const savedSession = sessionStorage.getItem(sessionStorageKey);
-        authSession = savedSession ? JSON.parse(savedSession) : null;
-        if (!authSession?.access_token || !authSession?.refresh_token || !authSession?.user?.id) authSession = null;
-    } catch (error) {
-        console.warn('Unable to restore the certificate admin session.', error);
-        sessionStorage.removeItem(sessionStorageKey);
-    }
-
-    const saveAuthSession = session => {
-        authSession = {
-            ...session,
-            expires_at: Date.now() + Number(session.expires_in || 3600) * 1000
-        };
-        sessionStorage.setItem(sessionStorageKey, JSON.stringify(authSession));
-    };
-    const clearAuthSession = () => {
-        authSession = null;
-        sessionStorage.removeItem(sessionStorageKey);
-    };
-    const supabaseRequest = async (path, { method = 'GET', token = supabaseAnonKey, body, headers = {} } = {}) => {
-        if (!supabaseConfigured) throw new Error('Certificate uploads are not configured.');
-        const requestHeaders = {
-            apikey: supabaseAnonKey,
-            Authorization: `Bearer ${token}`,
-            ...headers
-        };
-        let requestBody = body;
-        if (body && typeof body !== 'string' && !(body instanceof Blob)) {
-            requestHeaders['Content-Type'] = 'application/json';
-            requestBody = JSON.stringify(body);
-        }
-
-        const response = await fetch(`${supabaseUrl}${path}`, {
-            method,
-            headers: requestHeaders,
-            body: requestBody
-        });
-        const responseText = await response.text();
-        let payload = null;
-        if (responseText) {
-            try {
-                payload = JSON.parse(responseText);
-            } catch {
-                payload = responseText;
-            }
-        }
-        if (!response.ok) {
-            const message = payload && typeof payload === 'object'
-                ? payload.message || payload.msg || payload.error_description || payload.error
-                : '';
-            const error = new Error(message || `Certificate service request failed (${response.status}).`);
-            error.status = response.status;
-            throw error;
-        }
-        return payload;
-    };
-    const getAuthSession = async () => {
-        if (!authSession?.access_token || !authSession?.refresh_token) {
-            throw new Error('Sign in to manage certificates.');
-        }
-        if (authSession.expires_at <= Date.now() + 60000) {
-            const refreshedSession = await supabaseRequest('/auth/v1/token?grant_type=refresh_token', {
-                method: 'POST',
-                body: { refresh_token: authSession.refresh_token }
-            });
-            if (!refreshedSession?.access_token || !refreshedSession?.refresh_token) {
-                clearAuthSession();
-                throw new Error('Your session expired. Sign in again.');
-            }
-            saveAuthSession(refreshedSession);
-        }
-        return authSession;
-    };
-    const setAdminStatus = (message, state = '') => {
-        if (!certificateAdminStatus) return;
-        certificateAdminStatus.textContent = message;
-        if (state) certificateAdminStatus.dataset.state = state;
-        else delete certificateAdminStatus.dataset.state;
-    };
-    const updateAdminForms = () => {
-        if (!certificateSetupMessage || !certificateLoginForm || !certificateUploadForm) return;
-        certificateSetupMessage.hidden = supabaseConfigured;
-        certificateLoginForm.hidden = !supabaseConfigured || Boolean(authSession?.access_token);
-        certificateUploadForm.hidden = !supabaseConfigured || !authSession?.access_token;
+    const fetchOnlineCertificates = async () => {
+        const response = await fetch(
+            `${supabaseUrl}/rest/v1/certificates?select=title,issuer,year,file_path,created_at&order=created_at.desc`,
+            { headers: { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` } }
+        );
+        if (!response.ok) throw new Error(`Certificate service request failed (${response.status}).`);
+        return response.json();
     };
     const getCertificateFileUrl = filePath => {
         const directoryUrl = new URL('assets/certificates/', document.baseURI);
@@ -418,14 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
             openButton.textContent = 'View certificate ↗';
             openButton.addEventListener('click', () => openCertificateViewer(certificate));
             actions.append(openButton);
-            if (certificate.id && authSession?.user?.id === certificate.ownerId) {
-                const deleteButton = document.createElement('button');
-                deleteButton.className = 'certificate-delete';
-                deleteButton.type = 'button';
-                deleteButton.textContent = 'Remove';
-                deleteButton.addEventListener('click', () => deleteCertificate(certificate));
-                actions.append(deleteButton);
-            }
             body.append(top, title, issuer, actions);
             card.append(preview, body);
             certificatesGrid.append(card);
@@ -458,18 +353,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (supabaseConfigured) {
                 try {
-                    const uploadedCertificates = await supabaseRequest(
-                        '/rest/v1/certificates?select=id,owner_id,title,issuer,year,file_path,created_at&order=created_at.desc'
-                    );
+                    const uploadedCertificates = await fetchOnlineCertificates();
                     if (!Array.isArray(uploadedCertificates)) throw new Error('The certificate service returned an invalid list.');
                     uploadedCertificates.forEach(certificate => {
-                        if (!certificate || !certificate.id || !certificate.owner_id || !certificate.title || !certificate.issuer || !certificate.file_path) {
+                        if (!certificate || !certificate.title || !certificate.issuer || !certificate.file_path) {
                             throw new Error('The certificate service returned an incomplete certificate record.');
                         }
                         certificates.push({
-                            id: certificate.id,
-                            ownerId: certificate.owner_id,
-                            filePath: certificate.file_path,
                             title: certificate.title,
                             issuer: certificate.issuer,
                             year: certificate.year ? String(certificate.year) : '',
@@ -494,154 +384,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const deleteCertificate = async certificate => {
-        if (!window.confirm(`Remove "${certificate.title}" from the public gallery?`)) return;
-        setAdminStatus('Removing certificate…');
-        try {
-            const session = await getAuthSession();
-            await supabaseRequest(`/rest/v1/certificates?id=eq.${encodeURIComponent(certificate.id)}`, {
-                method: 'DELETE',
-                token: session.access_token
-            });
-            try {
-                await supabaseRequest(`/storage/v1/object/certificates/${certificate.filePath.split('/').map(encodeURIComponent).join('/')}`, {
-                    method: 'DELETE',
-                    token: session.access_token
-                });
-                setAdminStatus('Certificate removed.');
-            } catch (error) {
-                console.error('Certificate was removed from the gallery, but its file could not be deleted.', error);
-                setAdminStatus('Certificate removed from the gallery, but its file may need manual cleanup in Supabase Storage.', 'error');
-            }
-            await loadCertificates();
-        } catch (error) {
-            console.error('Unable to remove the certificate.', error);
-            if (error.status === 401) {
-                clearAuthSession();
-                updateAdminForms();
-                await loadCertificates();
-            }
-            setAdminStatus(`Could not remove the certificate: ${error.message}`, 'error');
-        }
-    };
-
     certificateViewerClose?.addEventListener('click', () => certificateViewer?.close());
     certificateViewer?.addEventListener('click', event => {
         if (event.target === certificateViewer) certificateViewer.close();
     });
 
-    certificateManageToggle?.addEventListener('click', () => {
-        const open = certificateAdminPanel.hidden;
-        certificateAdminPanel.hidden = !open;
-        certificateManageToggle.setAttribute('aria-expanded', String(open));
-        if (open) updateAdminForms();
-    });
-
-    certificateLoginForm?.addEventListener('submit', async event => {
-        event.preventDefault();
-        const submitButton = certificateLoginForm.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-        setAdminStatus('Signing in…');
-        try {
-            const session = await supabaseRequest('/auth/v1/token?grant_type=password', {
-                method: 'POST',
-                body: {
-                    email: document.getElementById('certificateAdminEmail').value.trim(),
-                    password: document.getElementById('certificateAdminPassword').value
-                }
-            });
-            if (!session?.access_token || !session?.refresh_token || !session?.user?.id) {
-                throw new Error('Supabase returned an incomplete sign-in session.');
-            }
-            saveAuthSession(session);
-            certificateLoginForm.reset();
-            updateAdminForms();
-            await loadCertificates();
-            setAdminStatus('Signed in. You can now add or remove certificates.');
-        } catch (error) {
-            console.error('Certificate administrator sign-in failed.', error);
-            setAdminStatus(`Sign-in failed: ${error.message}`, 'error');
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-
-    certificateUploadForm?.addEventListener('submit', async event => {
-        event.preventDefault();
-        const submitButton = certificateUploadForm.querySelector('button[type="submit"]');
-        const title = document.getElementById('certificateTitle').value.trim();
-        const issuer = document.getElementById('certificateIssuer').value.trim();
-        const year = document.getElementById('certificateYear').value.trim();
-        const file = document.getElementById('certificateFile').files[0];
-        const extension = file?.name.split('.').pop().toLowerCase();
-        if (!file || !mimeTypes[extension] || (file.type && file.type !== mimeTypes[extension])) {
-            setAdminStatus('Choose a PDF, PNG, JPG, JPEG, or WEBP certificate file.', 'error');
-            return;
-        }
-        if (file.size > maxCertificateBytes) {
-            setAdminStatus('The certificate file must be 10 MB or smaller.', 'error');
-            return;
-        }
-        if (year && !/^\d{4}$/.test(year)) {
-            setAdminStatus('Enter a four-digit year, or leave the year empty.', 'error');
-            return;
-        }
-
-        submitButton.disabled = true;
-        setAdminStatus('Uploading certificate…');
-        let uploadedPath = '';
-        let session = null;
-        try {
-            session = await getAuthSession();
-            const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-120);
-            uploadedPath = `${session.user.id}/${window.crypto.randomUUID()}-${safeFileName}`;
-            await supabaseRequest(`/storage/v1/object/certificates/${uploadedPath.split('/').map(encodeURIComponent).join('/')}`, {
-                method: 'POST',
-                token: session.access_token,
-                body: file,
-                headers: { 'Content-Type': mimeTypes[extension], 'x-upsert': 'false' }
-            });
-            await supabaseRequest('/rest/v1/certificates', {
-                method: 'POST',
-                token: session.access_token,
-                body: { title, issuer, year: year || null, file_path: uploadedPath }
-            });
-            certificateUploadForm.reset();
-            setAdminStatus('Certificate uploaded and added to the public gallery.');
-            await loadCertificates();
-        } catch (error) {
-            console.error('Certificate upload failed.', error);
-            let message = `Upload failed: ${error.message}`;
-            if (uploadedPath && session) {
-                try {
-                    await supabaseRequest(`/storage/v1/object/certificates/${uploadedPath.split('/').map(encodeURIComponent).join('/')}`, {
-                        method: 'DELETE',
-                        token: session.access_token
-                    });
-                } catch (cleanupError) {
-                    console.error('Unable to remove the incomplete certificate upload.', cleanupError);
-                    message += ' The uploaded file may need manual cleanup in Supabase Storage.';
-                }
-            }
-            if (error.status === 401) {
-                clearAuthSession();
-                updateAdminForms();
-            }
-            setAdminStatus(message, 'error');
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
-
-    document.getElementById('certificateSignOut')?.addEventListener('click', () => {
-        clearAuthSession();
-        updateAdminForms();
-        loadCertificates();
-        setAdminStatus('Signed out.');
-    });
-
     loadCertificates();
-    updateAdminForms();
 
     const year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());

@@ -1,10 +1,10 @@
-# Set up public certificate uploads
+# Set up the public certificate gallery
 
-The portfolio is hosted on GitHub Pages, so it cannot store files by itself. Supabase provides the public file bucket and protects uploads behind your owner account. Visitors can view uploaded certificates; only signed-in users can add or delete them.
+The portfolio is hosted on GitHub Pages, so it cannot store files by itself. The site has no certificate management or upload controls: add certificates through the repository workflow in `assets/certificates/README.md`. This optional Supabase setup displays additional public certificates stored in a Supabase bucket and table.
 
 ## 1. Create your Supabase project
 
-Create a project at [supabase.com/dashboard](https://supabase.com/dashboard). In **Authentication → Users**, add an account for yourself. Then disable public email sign-ups in the Authentication provider settings so visitors cannot create upload accounts.
+Create a project at [supabase.com/dashboard](https://supabase.com/dashboard). Add your owner account in **Authentication → Users**, then disable public sign-ups in the Authentication settings. Keep only the owner account authorized to manage certificates.
 
 ## 2. Create the storage bucket
 
@@ -15,11 +15,11 @@ In **Storage**, create a bucket named `certificates` and make it **Public**. Set
 - `image/jpeg`
 - `image/webp`
 
-Public access is required so visitors can view certificate files. Upload and delete permissions remain restricted by the policies below.
+Public access is required so visitors can view certificate files. The policies below restrict authenticated uploads to user-specific folders.
 
 ## 3. Add the database and access policies
 
-Open the Supabase **SQL Editor**, paste this SQL, and run it:
+In **Authentication → Users**, copy your owner's User UID. Replace every `REPLACE_WITH_OWNER_USER_UUID` placeholder below with that UUID, then paste the SQL in the Supabase **SQL Editor** and run it. The write policies are restricted to that one account.
 
 ```sql
 create table if not exists public.certificates (
@@ -44,13 +44,19 @@ drop policy if exists "Signed-in owner can add certificates" on public.certifica
 create policy "Signed-in owner can add certificates"
     on public.certificates for insert
     to authenticated
-    with check (owner_id = (select auth.uid()));
+    with check (
+        owner_id = (select auth.uid())
+        and (select auth.uid()) = 'REPLACE_WITH_OWNER_USER_UUID'::uuid
+    );
 
 drop policy if exists "Signed-in owner can delete certificates" on public.certificates;
 create policy "Signed-in owner can delete certificates"
     on public.certificates for delete
     to authenticated
-    using (owner_id = (select auth.uid()));
+    using (
+        owner_id = (select auth.uid())
+        and (select auth.uid()) = 'REPLACE_WITH_OWNER_USER_UUID'::uuid
+    );
 
 drop policy if exists "Public can view certificate files" on storage.objects;
 create policy "Public can view certificate files"
@@ -64,7 +70,8 @@ create policy "Owners can upload certificate files"
     to authenticated
     with check (
         bucket_id = 'certificates'
-        and (storage.foldername(name))[1] = (select auth.uid())::text
+        and (storage.foldername(name))[1] = 'REPLACE_WITH_OWNER_USER_UUID'
+        and (select auth.uid()) = 'REPLACE_WITH_OWNER_USER_UUID'::uuid
     );
 
 drop policy if exists "Owners can delete certificate files" on storage.objects;
@@ -73,7 +80,8 @@ create policy "Owners can delete certificate files"
     to authenticated
     using (
         bucket_id = 'certificates'
-        and (storage.foldername(name))[1] = (select auth.uid())::text
+        and (storage.foldername(name))[1] = 'REPLACE_WITH_OWNER_USER_UUID'
+        and (select auth.uid()) = 'REPLACE_WITH_OWNER_USER_UUID'::uuid
     );
 ```
 
@@ -90,4 +98,4 @@ window.PORTFOLIO_SUPABASE_CONFIG = {
 
 The publishable/anon key is intended for browser use; the database and storage policies protect the data. **Never put a `service_role` or secret key in this file.**
 
-Commit and publish the site to GitHub Pages. Then use **Manage certificates** on your portfolio to sign in and upload a PDF or image. New uploads appear in the public gallery. Do not publish certificates with personal details, QR codes, or certificate numbers unless you are comfortable making them public.
+To add a remote certificate, upload its file to the public `certificates` bucket, then add a row in `public.certificates` with its title, issuer, year, `file_path`, and your account UUID as `owner_id`. The `file_path` must match the uploaded object path. The portfolio will display that row from Supabase. Alternatively, add the file and manifest entry in the repository. Certificates are public; do not share documents with details you want to keep private.
