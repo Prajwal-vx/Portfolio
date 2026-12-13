@@ -1,6 +1,6 @@
 /* ==========================================================================
    Prajwal — Portfolio
-   Editorial mono · warm paper / near-black · solar accent
+   Editorial mono · near-black · neutral accent
    ========================================================================== */
 
 :root {
@@ -44,18 +44,15 @@ body {
     min-width: 320px;
     margin: 0;
     background: var(--canvas);
+    background-image:
+        radial-gradient(ellipse 60% 40% at 12% 0%, rgba(160, 160, 168, .08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 96% 30%, rgba(240, 240, 240, .04), transparent 60%);
+    background-attachment: fixed;
     color: var(--ink);
     font: 400 16px/1.65 var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     transition: background-color .3s ease, color .3s ease;
-}
-
-body {
-    background-image:
-        radial-gradient(ellipse 60% 40% at 12% 0%, rgba(160, 160, 168, .08), transparent 60%),
-        radial-gradient(ellipse 50% 40% at 96% 30%, rgba(240, 240, 240, .04), transparent 60%);
-    background-attachment: fixed;
 }
 
 button,
@@ -120,18 +117,6 @@ textarea {
 }
 .skip-link:focus { transform: translateY(0); }
 
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
 #progress {
     position: fixed;
     z-index: 2000;
@@ -165,13 +150,12 @@ textarea {
     margin: 14px auto 0;
     border: 1px solid var(--line);
     border-radius: 18px;
-    background: color-mix(in srgb, var(--canvas) 72%, transparent);
+    background: rgba(8, 8, 8, .75);
     box-shadow: 0 10px 34px rgb(0 0 0 / .10);
     backdrop-filter: blur(20px) saturate(1.4);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
     transition: border-color .3s ease, box-shadow .3s ease;
 }
-.site-header { background: rgba(8, 8, 8, .75); }
 .site-header.scrolled {
     border-color: var(--line-strong);
     box-shadow: 0 18px 46px rgb(0 0 0 / .55);
@@ -295,12 +279,13 @@ textarea {
 .nav-cta:hover .cta-dot { background: var(--on-accent); box-shadow: none; }
 
 .menu-toggle {
+    display: none;
+    width: 40px;
     min-height: 40px;
-    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 0 13px;
+    padding: 9px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     background: transparent;
@@ -313,11 +298,6 @@ textarea {
     color: var(--accent);
 }
 
-.menu-toggle {
-    display: none;
-    width: 40px;
-    padding: 9px;
-}
 .menu-toggle svg {
     width: 20px;
     height: 20px;
@@ -652,13 +632,12 @@ textarea {
     letter-spacing: -.03em;
     transition: color .25s ease, transform .35s var(--ease);
 }
-.hero-metrics div:hover strong { color: var(--accent-bright); transform: translateY(-2px); }
 .hero-metrics small {
     color: var(--muted);
     font-size: .76rem;
     line-height: 1.5;
 }
-.hero-metrics div:hover strong { color: var(--accent); }
+.hero-metrics div:hover strong { color: var(--accent); transform: translateY(-2px); }
 
 /* ==========================================================================
    Marquee
@@ -923,39 +902,7 @@ textarea {
    Projects
    ========================================================================== */
 
-.projects-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 28px;
-    margin-bottom: 30px;
-}
-.projects-heading { margin-bottom: 0; text-align: left; }
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-.filter {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--muted);
-    font: 600 .78rem var(--font-display);
-    cursor: pointer;
-}
-.filter:hover {
-    border-color: var(--accent);
-    color: var(--ink);
-}
-.filter.active {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--canvas);
-}
+.projects-heading { margin-bottom: 30px; }
 
 .projects-grid {
     display: grid;
@@ -1074,7 +1021,118 @@ textarea {
 }
 .project-body a:hover span { transform: translate(2px, -2px); }
 
-.empty-state {
+/* ==========================================================================
+   Certificates
+   ========================================================================== */
+
+.certificate-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px 28px;
+    margin-bottom: 30px;
+}
+.certificate-heading .section-header {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+.certificate-intro {
+    margin: 0;
+    color: var(--ink-soft);
+}
+.certificate-upload {
+    grid-column: 2;
+    grid-row: 2;
+    white-space: nowrap;
+}
+.certificate-note {
+    grid-column: 1 / -1;
+    max-width: 760px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.7;
+}
+.certificate-note code {
+    color: var(--ink-soft);
+    font-size: .92em;
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.certificate-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--canvas);
+    transition: transform .3s var(--ease), border-color .3s ease, box-shadow .3s ease;
+}
+.certificate-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+}
+.certificate-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.certificate-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+.certificate-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.certificate-date {
+    color: var(--muted);
+    font: 600 .72rem var(--font-display);
+}
+.certificate-card h3 {
+    margin: 20px 0 6px;
+    color: var(--ink);
+    font: 600 1.05rem/1.35 var(--font-display);
+}
+.certificate-issuer {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: .84rem;
+}
+.certificate-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: var(--ink);
+    font: 600 .8rem var(--font-display);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 5px;
+}
+.certificate-card a:hover {
+    color: var(--accent-bright);
+    text-decoration-color: var(--accent);
+}
+.certificate-empty,
+.certificate-error {
     margin: 18px 0 0;
     padding: 18px 20px;
     border: 1px solid var(--line);
@@ -1083,6 +1141,7 @@ textarea {
     background: var(--surface);
     color: var(--muted);
 }
+.certificate-error { border-left-color: #FF9B91; }
 
 /* ==========================================================================
    Contact
@@ -1332,7 +1391,7 @@ textarea {
         z-index: 1100;
         inset: auto 0 0;
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         padding: 7px var(--gutter) calc(7px + env(safe-area-inset-bottom));
         border-top: 1px solid var(--line);
         background: color-mix(in srgb, var(--canvas) 90%, transparent);
@@ -1362,8 +1421,6 @@ textarea {
     .split,
     .contact-layout { grid-template-columns: 1fr; gap: 30px; }
     .workflow-layout { gap: 24px; }
-    .projects-head { flex-direction: column; align-items: flex-start; gap: 18px; }
-    .filters { width: 100%; }
 }
 
 @media (max-width: 620px) {
@@ -1377,7 +1434,8 @@ textarea {
     .hero-metrics div { padding-inline: 16px; }
 
     .skills-grid,
-    .projects-grid { grid-template-columns: 1fr; }
+    .projects-grid,
+    .certificates-grid { grid-template-columns: 1fr; }
     .workflow { grid-template-columns: 1fr; }
     .workflow-panel { min-height: 120px; }
     .about-facts { grid-template-columns: 1fr; gap: 14px; }
@@ -1385,8 +1443,8 @@ textarea {
     .contact-form { grid-template-columns: 1fr; padding: 20px; }
     .form-field-wide { grid-column: 1; }
     .contact-form .btn { width: 100%; }
-    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .filter { padding-inline: 6px; }
+    .certificate-heading { grid-template-columns: 1fr; gap: 12px; }
+    .certificate-upload { grid-column: 1; grid-row: auto; width: 100%; white-space: normal; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 

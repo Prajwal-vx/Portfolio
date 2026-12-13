@@ -136,28 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (workflowCopy) workflowCopy.textContent = button.dataset.copy || '';
     }));
 
-    // Filter projects and announce the result count to assistive technology.
-    const filters = [...document.querySelectorAll('.filter')];
-    const projectCards = [...document.querySelectorAll('.project-card')];
-    const filterStatus = document.getElementById('filterStatus');
-    filters.forEach(button => button.addEventListener('click', () => {
-        const category = button.dataset.filter || 'all';
-        let visibleCount = 0;
-        filters.forEach(filter => {
-            const selected = filter === button;
-            filter.classList.toggle('active', selected);
-            filter.setAttribute('aria-pressed', String(selected));
-        });
-        projectCards.forEach(card => {
-            const visible = category === 'all' || card.dataset.category === category;
-            card.hidden = !visible;
-            if (visible) visibleCount += 1;
-        });
-        const projectEmpty = document.getElementById('projectEmpty');
-        if (projectEmpty) projectEmpty.hidden = visibleCount > 0;
-        if (filterStatus) filterStatus.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'} shown`;
-    }));
-
     // This form opens a prefilled email draft; it does not send or store data.
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
@@ -214,6 +192,81 @@ document.addEventListener('DOMContentLoaded', () => {
         formStatus.textContent = 'Your email app should open with a draft. This page does not send the message.';
         window.location.href = `mailto:prajwalu143@gmail.com?subject=${subject}&body=${body}`;
     });
+
+    const certificatesGrid = document.getElementById('certificatesGrid');
+    const certificatesEmpty = document.getElementById('certificatesEmpty');
+    const certificatesError = document.getElementById('certificatesError');
+    if (certificatesGrid) {
+        const loadCertificates = async () => {
+            try {
+                const response = await fetch('assets/certificates/certificates.json');
+                if (!response.ok) throw new Error(`Certificate list request failed: ${response.status}`);
+                const certificates = await response.json();
+                if (!Array.isArray(certificates)) throw new Error('Certificate list must be a JSON array.');
+
+                const directoryUrl = new URL('assets/certificates/', document.baseURI);
+                certificates.forEach(certificate => {
+                    if (!certificate || ['title', 'issuer', 'file'].some(key =>
+                        typeof certificate[key] !== 'string' || !certificate[key].trim()
+                    )) {
+                        throw new Error('Each certificate needs a title, issuer, and file path.');
+                    }
+
+                    const fileUrl = new URL(certificate.file, document.baseURI);
+                    if (fileUrl.origin !== window.location.origin ||
+                        !fileUrl.pathname.startsWith(directoryUrl.pathname) ||
+                        !/\.(pdf|png|jpe?g|webp)$/i.test(fileUrl.pathname)) {
+                        throw new Error(`Invalid certificate file path: ${certificate.file}`);
+                    }
+
+                    const card = document.createElement('article');
+                    card.className = 'certificate-card';
+
+                    const top = document.createElement('div');
+                    top.className = 'certificate-card-top';
+                    const icon = document.createElement('span');
+                    icon.className = 'certificate-icon';
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6M9 12h6"/></svg>';
+                    top.append(icon);
+
+                    if (certificate.year) {
+                        const year = document.createElement('span');
+                        year.className = 'certificate-date';
+                        year.textContent = certificate.year;
+                        top.append(year);
+                    }
+
+                    const title = document.createElement('h3');
+                    title.textContent = certificate.title;
+                    const issuer = document.createElement('p');
+                    issuer.className = 'certificate-issuer';
+                    issuer.textContent = certificate.issuer;
+
+                    const link = document.createElement('a');
+                    link.href = fileUrl.href;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.append(document.createTextNode('View certificate '));
+                    const arrow = document.createElement('span');
+                    arrow.setAttribute('aria-hidden', 'true');
+                    arrow.textContent = '↗';
+                    link.append(arrow);
+
+                    card.append(top, title, issuer, link);
+                    certificatesGrid.append(card);
+                });
+
+                if (certificatesEmpty) certificatesEmpty.hidden = certificates.length > 0;
+            } catch (error) {
+                console.error('Unable to load portfolio certificates.', error);
+                if (certificatesError) certificatesError.hidden = false;
+            } finally {
+                certificatesGrid.setAttribute('aria-busy', 'false');
+            }
+        };
+        loadCertificates();
+    }
 
     const year = document.getElementById('year');
     if (year) year.textContent = String(new Date().getFullYear());
