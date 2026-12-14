@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.getElementById('navLinks');
     const menuButton = document.getElementById('menuToggle');
     const navLinks = nav ? [...nav.querySelectorAll('.nav-link')] : [];
+    const allNavLinks = [...document.querySelectorAll('.nav-link, .mobile-nav-link')];
     const progress = document.getElementById('progress');
 
     // Show a simple initials fallback if the portrait fails to load.
@@ -51,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (const section of sections) {
             if (section.getBoundingClientRect().top <= window.innerHeight * 0.36) current = section.id;
         }
-        navLinks.forEach(link => {
+        allNavLinks.forEach(link => {
             const active = link.getAttribute('href') === `#${current}`;
             link.classList.toggle('active', active);
             if (active) link.setAttribute('aria-current', 'location');
